@@ -1,0 +1,9 @@
+LastName,Company,Email,Web_Visits__c,Pricing_Page_Visit__c,Demo_Requested__c,Target_Segment__c,Purchase_Timeline_Days__c,Follow_Up_Consent__c,HasOptedOutOfEmail,DoNotCall
+SKW-Demo-Hot,Northwind Example,hot@example.invalid,5,true,true,true,25,true,false,false
+SKW-Demo-Warm,Contoso Example,warm@example.invalid,2,false,true,false,,false,false,false
+SKW-Demo-Cold,Fabrikam Example,cold@example.invalid,1,false,false,false,90,false,false,false
+SKW-Demo-NoConsent,Litware Example,no-consent@example.invalid,5,true,true,true,15,false,false,false
+SKW-Demo-OptOut,Woodgrove Example,opt-out@example.invalid,5,true,true,true,25,true,true,false
+SKW-Demo-HotBoundary,Tailspin Example,boundary@example.invalid,0,true,true,true,31,true,false,false
+SKW-Demo-ColdFit,Wingtip Example,cold-fit@example.invalid,0,false,false,true,30,true,false,false
+SKW-Demo-Blank,Adventure Example,blank@example.invalid,,false,false,false,,false,false,false

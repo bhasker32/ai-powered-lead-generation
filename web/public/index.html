@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lead Studio | Request a consultation</title>
+    <meta name="description" content="Tell us about your sales workflow and request a consultation.">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/capture.js" type="module"></script>
+</head>
+<body>
+    <header class="topbar"><div class="shell nav"><a class="brand" href="/">Lead Studio</a><a href="/dashboard">Sales dashboard</a></div></header>
+    <main class="shell capture">
+        <section class="intro" aria-labelledby="intro-title">
+            <h1 id="intro-title">Build a better lead workflow.</h1>
+            <p>Tell us how your team captures and qualifies leads. You can request a walkthrough or share what you’re exploring.</p>
+            <details id="pricing">
+                <summary>Explore what to budget for</summary>
+                <p>Consider sales seats, integration setup, and expected lead volume. Include any of those details if you’d like to discuss them.</p>
+            </details>
+        </section>
+        <section class="panel" aria-labelledby="form-title">
+            <h2 id="form-title">Tell us about your team</h2>
+            <form id="lead-form">
+                <div class="fields">
+                    <label>First name <input name="firstName" autocomplete="given-name" maxlength="40" required></label>
+                    <label>Last name <input name="lastName" autocomplete="family-name" maxlength="80" required></label>
+                    <label>Company <input name="company" autocomplete="organization" maxlength="255" required></label>
+                    <label>Work email <input name="email" type="email" autocomplete="email" maxlength="80" required></label>
+                    <label>Industry <select name="industry" required><option value="">Choose one</option><option>Technology</option><option>Financial services</option><option>Retail</option><option>Healthcare</option><option>Education</option><option>Other</option></select></label>
+                    <label>Purchase timeline <select name="timeline"><option value="">Still exploring</option><option value="30">Within 30 days</option><option value="90">In 1–3 months</option><option value="180">In 3–6 months</option><option value="365">Later this year</option></select></label>
+                </div>
+                <label>What would you like to improve? <span class="optional">Optional</span><textarea name="need" rows="3" maxlength="600" placeholder="For example, automate lead routing or report on conversion."></textarea></label>
+                <label class="check"><input type="checkbox" name="demo"> I’m interested in a product walkthrough.</label>
+                <label class="check"><input type="checkbox" name="consent"> You can email me about this inquiry.</label>
+                <p class="privacy">We use your answers and activity on this page to assess your inquiry. Qualified inquiries go to our sales CRM when connected.</p>
+                <button type="submit">Submit inquiry</button>
+                <p id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

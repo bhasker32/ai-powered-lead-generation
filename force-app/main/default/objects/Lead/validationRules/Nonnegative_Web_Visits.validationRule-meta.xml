@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nonnegative_Web_Visits</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(Web_Visits__c)), Web_Visits__c &lt; 0)</errorConditionFormula>
+    <errorDisplayField>Web_Visits__c</errorDisplayField>
+    <errorMessage>Website visits must be zero or more.</errorMessage>
+</ValidationRule>

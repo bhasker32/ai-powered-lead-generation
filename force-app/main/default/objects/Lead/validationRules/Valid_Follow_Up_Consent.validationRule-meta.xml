@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Follow_Up_Consent</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Follow_Up_Consent__c, ISBLANK(Email), ISBLANK(Phone))</errorConditionFormula>
+    <errorDisplayField>Follow_Up_Consent__c</errorDisplayField>
+    <errorMessage>Enter an email address or phone number before recording follow-up consent.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+LastName,Expected Score,Expected Priority,Expected Follow-up Task
+SKW-Demo-Hot,100,Hot,Yes
+SKW-Demo-Warm,41,Warm,No
+SKW-Demo-Cold,3,Cold,No
+SKW-Demo-NoConsent,100,Hot,No
+SKW-Demo-OptOut,100,Hot,No
+SKW-Demo-HotBoundary,70,Hot,Yes
+SKW-Demo-ColdFit,30,Cold,No
+SKW-Demo-Blank,0,Cold,No

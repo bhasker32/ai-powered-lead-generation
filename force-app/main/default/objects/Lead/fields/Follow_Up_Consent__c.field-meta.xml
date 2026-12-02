@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Follow_Up_Consent__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>The prospect explicitly agreed to contact about this inquiry.</description>
+    <label>Follow-up Consent</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <assignments>
+        <name>Set_Qualification</name>
+        <label>Set Score and Priority</label>
+        <locationX>176</locationX>
+        <locationY>120</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Qualification_Score__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CalculatedScore</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Qualification_Priority__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CalculatedPriority</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Score lead activity and fit on every save of an unconverted Lead.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CalculatedPriority</name>
+        <dataType>String</dataType>
+        <expression>IF({!CalculatedScore} &gt;= 70, "Hot", IF({!CalculatedScore} &gt;= 40, "Warm", "Cold"))</expression>
+    </formulas>
+    <formulas>
+        <name>CalculatedScore</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!$Record.Intake_AI_Score__c}),
+IF({!$Record.Demo_Requested__c}, 35, 0) +
+IF({!$Record.Pricing_Page_Visit__c}, 20, 0) +
+MIN(15, 3 * MAX(0, BLANKVALUE({!$Record.Web_Visits__c}, 0))) +
+IF({!$Record.Target_Segment__c}, 15, 0) +
+IF(AND(NOT(ISBLANK({!$Record.Purchase_Timeline_Days__c})),
+       {!$Record.Purchase_Timeline_Days__c} &gt;= 0,
+       {!$Record.Purchase_Timeline_Days__c} &lt;= 30), 15, 0),
+{!$Record.Intake_AI_Score__c})</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>Calculate Lead Qualification {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Calculate Lead Qualification</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>176</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Qualification</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsConverted</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>100</triggerOrder>
+</Flow>

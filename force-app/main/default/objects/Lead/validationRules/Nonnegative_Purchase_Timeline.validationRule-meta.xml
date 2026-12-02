@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nonnegative_Purchase_Timeline</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(Purchase_Timeline_Days__c)), Purchase_Timeline_Days__c &lt; 0)</errorConditionFormula>
+    <errorDisplayField>Purchase_Timeline_Days__c</errorDisplayField>
+    <errorMessage>Purchase timeline must be zero or more days.</errorMessage>
+</ValidationRule>

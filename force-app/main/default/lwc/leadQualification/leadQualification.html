@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="Lead Qualification" icon-name="standard:lead">
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+            <template lwc:if={lead.error}>
+                <p>The lead could not be loaded.</p>
+            </template>
+            <template lwc:elseif={lead.data}>
+                <template lwc:if={hasQualification}>
+                    <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_small">
+                        <lightning-badge label={priority}></lightning-badge>
+                        <span class="slds-var-m-left_small">{score} / 100</span>
+                    </div>
+                    <ul class="slds-list_dotted slds-var-m-bottom_small">
+                        <template for:each={signals} for:item="signal">
+                            <li key={signal}>{signal}</li>
+                        </template>
+                    </ul>
+                    <p>{followUp}</p>
+                </template>
+                <template lwc:else>
+                    <p>Qualification details are unavailable. Check field access and whether the lead has been scored.</p>
+                </template>
+            </template>
+            <template lwc:else>
+                <p role="status">Loading qualification...</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

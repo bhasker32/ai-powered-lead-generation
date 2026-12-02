@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lead Studio | Sales dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/dashboard.js" type="module"></script>
+</head>
+<body>
+    <header class="topbar"><div class="shell nav"><a class="brand" href="/">Lead Studio</a><a href="/">Inquiry form</a></div></header>
+    <main class="shell dashboard">
+        <header class="heading"><div><h1>Lead performance</h1><p id="mode"></p></div><button type="button" id="reload" class="quiet">Refresh dashboard</button></header>
+        <div id="metrics" class="metrics" aria-label="Overview"></div>
+        <section class="panel breakdown" aria-labelledby="distribution"><h2 id="distribution">Conversion by priority</h2><div id="bands"></div></section>
+        <section class="panel pipeline" aria-labelledby="pipeline-title">
+            <header class="heading"><h2 id="pipeline-title">Lead pipeline</h2><label>Priority <select id="filter"><option value="">All priorities</option><option>Hot</option><option>Warm</option><option>Cold</option></select></label></header>
+            <p id="dashboard-status" role="status"></p>
+            <div class="table-wrap"><table><thead><tr><th>Lead</th><th>Qualification</th><th>Follow-up</th><th>Salesforce</th><th>Conversion</th></tr></thead><tbody id="rows"></tbody></table></div>
+        </section>
+    </main>
+</body>
+</html>
